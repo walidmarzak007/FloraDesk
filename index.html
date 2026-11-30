@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>FloraDesk</title>
 </head>
 <body>
     <header>
@@ -16,7 +16,8 @@
         </nav>
     </header>
     <main>
-        <section id="dashboard"><h2>Tableau de bord</h2>
+        <section id="dashboard">
+            <h2>Tableau de bord</h2>
 
          <article>
             <h3>Total des références</h3>
@@ -35,7 +36,8 @@
 
         </section>
 
-        <section id="weather"><h2>Météo</h2>
+        <section id="weather">
+            <h2>Météo</h2>
 
             <label for="city-input">Choisir une ville</label>
 
@@ -51,8 +53,20 @@
 
         </section>
 
-        <section id="inventory"><h2>Inventaire</h2>
-            <input type="text" id="plant-search" placeholder="Rechercher une plante" >
+        <section id="inventory">
+            <h2>Inventaire</h2>
+            <input type="text" id="plant-search" placeholder="Rechercher une plante">
+
+            <label for="category-filter">Filtrer par catégorie</label>
+
+            <select id="category-filter">
+            <option value="all">Toutes les catégories</option>
+            <option value="indoor">Plante d'intérieur</option>
+            <option value="aromatic">Aromatique</option>
+            <option value="fruit-tree">Arbre fruitier</option>
+            <option value="succulent">Succulente</option>
+            </select>            
+
         </section>
 
     </main>
