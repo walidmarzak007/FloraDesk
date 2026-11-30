@@ -58,14 +58,25 @@
             <input type="text" id="plant-search" placeholder="Rechercher une plante">
 
             <label for="category-filter">Filtrer par catégorie</label>
-
             <select id="category-filter">
+
             <option value="all">Toutes les catégories</option>
             <option value="indoor">Plante d'intérieur</option>
             <option value="aromatic">Aromatique</option>
             <option value="fruit-tree">Arbre fruitier</option>
             <option value="succulent">Succulente</option>
             </select>            
+
+            <label for="sort-plants">sort plants</label>
+            <select id="sort-plants">
+
+            <option value="default" selected>Trier par...</option>
+            <option value="name-asc">Nom:A a Z</option>
+            <option value="name-desc">Nom:Z a A</option>
+            <option value="price-asc">Prix:croissant</option>
+            <option value="price-desc">Prix:decroissant</option>
+            <option value="quantity-asc">Quantite:croissante</option>
+            </select>
 
         </section>
 
