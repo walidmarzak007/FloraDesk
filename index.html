@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/style.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FloraDesk</title>
 </head>
@@ -10,7 +11,7 @@
         <h1>FloraDesk</h1>
         <p>Gestion de pépinière</p>
         <nav>
-            <a href="#dashboard">Dashboard</a>
+            <a href="#dashboard">Tableau de bord</a>
             <a href="#weather">Météo</a>
             <a href="#inventory">Inventaire</a>
         </nav>
@@ -47,17 +48,19 @@
 
             <div id="weather-results" aria-live="polite"></div>
 
-            <p id="weather-loading">Chargement des données météo...</p>
-
-            <p id="weather-error">Une erreur est survenue</p>
+            <p id="weather-loading" hidden role="status">Chargement des données météo...</p>
+            <p id="weather-error" hidden role="alert" >Une erreur est survenue</p>
 
         </section>
 
         <section id="inventory">
-            <h2>Inventaire</h2>
-            <input type="text" id="plant-search" placeholder="Rechercher une plante">
 
+            <h2>Inventaire</h2>
+            
+            <label for="plant-search">Rechercher une plante</label>
+            <input type="text" id="plant-search" placeholder="Rechercher une plante">
             <label for="category-filter">Filtrer par catégorie</label>
+
             <select id="category-filter">
 
             <option value="all">Toutes les catégories</option>
@@ -65,20 +68,25 @@
             <option value="aromatic">Aromatique</option>
             <option value="fruit-tree">Arbre fruitier</option>
             <option value="succulent">Succulente</option>
-            </select>            
 
-            <label for="sort-plants">sort plants</label>
+            </select> 
+
+            <label for="sort-plants">Trier les plantes</label>
             <select id="sort-plants">
 
             <option value="default" selected>Trier par...</option>
-            <option value="name-asc">Nom:A a Z</option>
-            <option value="name-desc">Nom:Z a A</option>
-            <option value="price-asc">Prix:croissant</option>
-            <option value="price-desc">Prix:decroissant</option>
-            <option value="quantity-asc">Quantite:croissante</option>
+            <option value="name-asc">Nom : A à Z</option>
+            <option value="name-desc">Nom : Z à A</option>
+            <option value="price-asc">Prix : croissant</option>
+            <option value="price-desc">Prix : décroissant</option>
+            <option value="quantity-asc">Quantité : croissante</option>
+
             </select>
 
+            <div id="plants-container"></div>
+
         </section>
+            
 
     </main>
     
