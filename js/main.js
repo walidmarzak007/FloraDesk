@@ -10,7 +10,16 @@ function renderPlants(plants) {
     const plantsContainer = document.getElementById("plants-container");
 
     plants.forEach(plant => {
-        console.log("PLANT NAME:", plant.name);        
+
+        const plantCard = document.createElement("article");
+
+        const plantName = document.createElement("p");
+
+        plantName.textContent = plant.name;  
+        
+        plantCard.appendChild(plantName);
+        plantsContainer.appendChild(plantCard);
+        
     });
 }
 init();
