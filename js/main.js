@@ -5,104 +5,129 @@ let plants = [];
 let editingPlantId = null;
 
 async function init() {
-
 const data = await loadPlants();
 
 plants = data.plants;
 
-renderPlants(plants);
+renderPlants();
 }
 
-function renderPlants(plants) {
-      const plantsContainer = document.getElementById("plants-container");
+function updateDashboard() {
 
-      plantsContainer.innerHTML = "";
+const totalreferences = document.getElementById("total-references");
+totalreferences.textContent = plants.length;
 
-    plants.forEach(plant => {
+const totalQuantity = plants.reduce((total, plant) => {
+return total + plant.quantity;
+}, 0);
 
-        const plantCard = document.createElement("article");
+document.getElementById("total-quantity").textContent = totalQuantity;
 
-        const plantName = document.createElement("p");
+const totalValue = plants.reduce((total, plant) => {
+return total + (plant.quantity * plant.price);
+}, 0);
 
-        const scientificName = document.createElement("p")
+document.getElementById("total-value").textContent = totalValue + " DH";
 
-        const plantPrice = document.createElement("p");
+console.log("Dashboard updated", plants.length);
 
-        const image = document.createElement("img");
+}
 
-        image.src = plant.image;
-        image.alt = plant.name;
-        image.className = "image"
+function renderPlants() {
 
-        plantCard.appendChild(image)
+const plantsContainer = document.getElementById("plants-container");
 
-        plantName.textContent = plant.name; 
+plantsContainer.innerHTML = "";
 
-        plantCard.appendChild(plantName);
+updateDashboard();
 
-        scientificName.textContent = plant.scientificName;
+plants.forEach(plant => {
 
-        plantCard.appendChild(scientificName);
+const plantCard = document.createElement("article");
 
-        plantPrice.textContent = plant.price +" DH";
+const plantName = document.createElement("p");
 
-        plantCard.appendChild(plantPrice);
+const scientificName = document.createElement("p")
 
-        const actions = document.createElement('div');
-        plantCard.appendChild(actions);
+const plantPrice = document.createElement("p");
 
-        actions.className = "actions";
+const image = document.createElement("img");
+
+image.src = plant.image;
+image.alt = plant.name;
+image.className = "image"
+
+plantCard.appendChild(image)
+
+plantName.textContent = plant.name; 
+
+plantCard.appendChild(plantName);
+
+scientificName.textContent = plant.scientificName;
+
+plantCard.appendChild(scientificName);
+
+plantPrice.textContent = plant.price +" DH";
+
+plantCard.appendChild(plantPrice);
+
+const actions = document.createElement('div');
+plantCard.appendChild(actions);
+
+actions.className = "actions";
 
 
-        const btnModifier = document.createElement('button');
-        btnModifier.textContent = "modifier";
+const btnModifier = document.createElement('button');
+btnModifier.textContent = "modifier";
 
-        btnModifier.addEventListener("click", function() {
-        editingPlantId = plant.id;
+btnModifier.addEventListener("click", function() {
+editingPlantId = plant.id;
 
-        document.getElementById("plant-name").value = plant.name;
+document.getElementById("plant-name").value = plant.name;
 
-        document.getElementById("scientific-name").value = plant.scientificName;
+document.getElementById("scientific-name").value = plant.scientificName;
 
-        document.getElementById("plant-category").value = plant.category;
+document.getElementById("plant-category").value = plant.category;
 
-        document.getElementById("plant-exposition").value = plant.exposition;
+document.getElementById("plant-exposition").value = plant.exposition;
 
-        document.getElementById("plant-watering").value = plant.watering;
+document.getElementById("plant-watering").value = plant.watering;
 
-        document.getElementById("plant-quantity").value = plant.quantity;
+document.getElementById("plant-quantity").value = plant.quantity;
 
-        document.getElementById("plant-price").value = plant.price;
+document.getElementById("plant-price").value = plant.price;
 
-        document.getElementById("plant-image").value = plant.image;
+document.getElementById("plant-image").value = plant.image;
 
-        plantdialog.showModal();
+plantdialog.showModal();
 
-        });
+});
 
-        actions.appendChild(btnModifier);
-        btnModifier.className = "btnModifier"
+actions.appendChild(btnModifier);
+btnModifier.className = "btnModifier"
 
-        const btnSupprimer = document.createElement('button');
-        btnSupprimer.textContent = "delete";
+const btnSupprimer = document.createElement('button');
+btnSupprimer.textContent = "delete";
 
-        btnSupprimer.addEventListener("click", function() {
+btnSupprimer.addEventListener("click", function() {
 
-        const confirmation = confirm("Voulez-vous vraiment supprimer cette plante ?");
+const confirmation = confirm("Voulez-vous vraiment supprimer cette plante ?");
 
-        if (confirmation) {
-        plants = plants.filter(item => item.id !== plant.id);
-        renderPlants(plants);
-        }
+if (confirmation) {
 
-        });
+plants = plants.filter(item => item.id !== plant.id);
+console.log("Plants after deletion:", plants.length);
+renderPlants();
+}
 
-        actions.appendChild(btnSupprimer);
-        btnSupprimer.className = "btnSupprimer"
+});
 
-        plantsContainer.appendChild(plantCard);
+actions.appendChild(btnSupprimer);
+btnSupprimer.className = "btnSupprimer"
 
-    });
+plantsContainer.appendChild(plantCard);
+
+});
 }
 init();
 
@@ -110,21 +135,21 @@ const plantbtn = document.getElementById("add-plant-btn");
 const plantdialog = document.getElementById("add-plant-dialog");
 
 plantbtn.addEventListener("click", function(){
-    plantdialog.showModal()
+plantdialog.showModal()
 
 });
 
 const cancelbtn = document.getElementById("cancel-plant-btn")
 
 cancelbtn.addEventListener("click", function(){
-    plantdialog.close()
+plantdialog.close()
 });
 
 
 const plantform = document.getElementById("add-plant-form")
 
 plantform.addEventListener("submit", function(event){
-    event.preventDefault();
+event.preventDefault();
 
 const formData = new FormData(plantform);
 
@@ -155,7 +180,7 @@ plants.push(newPlant);
 
 editingPlantId = null;
 
-renderPlants(plants);
+renderPlants();
 plantdialog.close();
 plantform.reset();
 
