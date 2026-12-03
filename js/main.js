@@ -1,13 +1,20 @@
 import { loadPlants } from "./plants.js";
 
-async function init() {
-    const data = await loadPlants();
+let plants = [];
 
-    renderPlants(data.plants);
+async function init() {
+
+const data = await loadPlants();
+
+plants = data.plants;
+
+renderPlants(plants);
 }
 
 function renderPlants(plants) {
-    const plantsContainer = document.getElementById("plants-container");
+      const plantsContainer = document.getElementById("plants-container");
+
+      plantsContainer.innerHTML = "";
 
     plants.forEach(plant => {
 
@@ -59,3 +66,46 @@ function renderPlants(plants) {
     });
 }
 init();
+
+const plantbtn = document.getElementById("add-plant-btn");
+const plantdialog = document.getElementById("add-plant-dialog");
+
+plantbtn.addEventListener("click", function(){
+    plantdialog.showModal()
+
+});
+
+const cancelbtn = document.getElementById("cancel-plant-btn")
+
+cancelbtn.addEventListener("click", function(){
+    plantdialog.close()
+});
+
+
+const plantform = document.getElementById("add-plant-form")
+
+plantform.addEventListener("submit", function(event){
+    event.preventDefault();
+
+const formData = new FormData(plantform);
+
+const newPlant = {
+    
+    id: crypto.randomUUID(),
+    name: formData.get("name"),
+    scientificName: formData.get("scientificName"),
+    category: formData.get("category"),
+    exposition: formData.get("exposition"),
+    watering: formData.get("watering"), 
+    quantity: Number(formData.get("quantity")),
+    price: Number(formData.get("price")),
+    image: formData.get("image")
+};
+
+plants.push(newPlant);
+renderPlants(plants);
+
+plantdialog.close();
+plantform.reset();
+
+})
