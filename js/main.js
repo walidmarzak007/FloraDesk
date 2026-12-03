@@ -2,6 +2,8 @@ import { loadPlants } from "./plants.js";
 
 let plants = [];
 
+let editingPlantId = null;
+
 async function init() {
 
 const data = await loadPlants();
@@ -48,16 +50,42 @@ function renderPlants(plants) {
 
         const actions = document.createElement('div');
         plantCard.appendChild(actions);
+
         actions.className = "actions";
 
 
         const btnModifier = document.createElement('button');
         btnModifier.textContent = "modifier";
+
+        btnModifier.addEventListener("click", function() {
+        editingPlantId = plant.id;
+
+        document.getElementById("plant-name").value = plant.name;
+
+        document.getElementById("scientific-name").value = plant.scientificName;
+
+        document.getElementById("plant-category").value = plant.category;
+
+        document.getElementById("plant-exposition").value = plant.exposition;
+
+        document.getElementById("plant-watering").value = plant.watering;
+
+        document.getElementById("plant-quantity").value = plant.quantity;
+
+        document.getElementById("plant-price").value = plant.price;
+
+        document.getElementById("plant-image").value = plant.image;
+
+        plantdialog.showModal();
+
+        });
+
         actions.appendChild(btnModifier);
         btnModifier.className = "btnModifier"
 
         const btnSupprimer = document.createElement('button');
         btnSupprimer.textContent = "delete";
+
         actions.appendChild(btnSupprimer);
         btnSupprimer.className = "btnSupprimer"
 
@@ -102,9 +130,21 @@ const newPlant = {
     image: formData.get("image")
 };
 
-plants.push(newPlant);
-renderPlants(plants);
+if (editingPlantId) {
 
+const plantIndex = plants.findIndex(plant => plant.id === editingPlantId);
+
+newPlant.id = editingPlantId;
+
+plants[plantIndex] = newPlant;
+} 
+else {
+plants.push(newPlant);
+}
+
+editingPlantId = null;
+
+renderPlants(plants);
 plantdialog.close();
 plantform.reset();
 
