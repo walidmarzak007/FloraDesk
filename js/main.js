@@ -86,6 +86,17 @@ function renderPlants(plants) {
         const btnSupprimer = document.createElement('button');
         btnSupprimer.textContent = "delete";
 
+        btnSupprimer.addEventListener("click", function() {
+
+        const confirmation = confirm("Voulez-vous vraiment supprimer cette plante ?");
+
+        if (confirmation) {
+        plants = plants.filter(item => item.id !== plant.id);
+        renderPlants(plants);
+        }
+
+        });
+
         actions.appendChild(btnSupprimer);
         btnSupprimer.className = "btnSupprimer"
 
