@@ -33,6 +33,25 @@ console.log("Dashboard updated", plants.length);
 
 }
 
+function applyFilters() {
+
+const searchValue = searchInput.value.toLowerCase();
+
+const selectedCategory = categoryFilter.value;
+
+const filteredPlants = plants.filter(plant => {
+
+const matchesSearch = plant.name.toLowerCase().includes(searchValue) || plant.scientificName.toLowerCase().includes(searchValue);
+
+const matchesCategory = selectedCategory === "all" || plant.category === selectedCategory;
+
+return matchesSearch && matchesCategory;
+
+});
+renderPlants(filteredPlants);
+
+}
+
 function renderPlants(plantList = plants) {
 
 const plantsContainer = document.getElementById("plants-container");
@@ -145,17 +164,16 @@ init();
 
 const searchInput = document.getElementById("plant-search");
 
+const categoryFilter = document.getElementById("category-filter");
+
+categoryFilter.addEventListener("change", function(){
+
+applyFilters();
+
+});
+
 searchInput.addEventListener("input", function() {
-const searchValue = searchInput.value.toLowerCase();
-
-const filteredPlants = plants.filter(plant => 
-
-plant.name.toLowerCase().includes(searchValue) ||
-plant.scientificName.toLowerCase().includes(searchValue)
-);
-
-renderPlants(filteredPlants);
-
+applyFilters();
 });
 
 const plantbtn = document.getElementById("add-plant-btn");
