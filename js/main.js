@@ -33,7 +33,7 @@ console.log("Dashboard updated", plants.length);
 
 }
 
-function renderPlants() {
+function renderPlants(plantList = plants) {
 
 const plantsContainer = document.getElementById("plants-container");
 
@@ -41,7 +41,7 @@ plantsContainer.innerHTML = "";
 
 updateDashboard();
 
-plants.forEach(plant => {
+plantList.forEach(plant => {
 
 const plantCard = document.createElement("article");
 
@@ -142,6 +142,21 @@ plantsContainer.appendChild(plantCard);
 });
 }
 init();
+
+const searchInput = document.getElementById("plant-search");
+
+searchInput.addEventListener("input", function() {
+const searchValue = searchInput.value.toLowerCase();
+
+const filteredPlants = plants.filter(plant => 
+
+plant.name.toLowerCase().includes(searchValue) ||
+plant.scientificName.toLowerCase().includes(searchValue)
+);
+
+renderPlants(filteredPlants);
+
+});
 
 const plantbtn = document.getElementById("add-plant-btn");
 const plantdialog = document.getElementById("add-plant-dialog");
