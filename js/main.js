@@ -39,6 +39,8 @@ const searchValue = searchInput.value.toLowerCase();
 
 const selectedCategory = categoryFilter.value;
 
+const selectedSort = sortSelect.value;
+
 const filteredPlants = plants.filter(plant => {
 
 const matchesSearch = plant.name.toLowerCase().includes(searchValue) || plant.scientificName.toLowerCase().includes(searchValue);
@@ -48,8 +50,31 @@ const matchesCategory = selectedCategory === "all" || plant.category === selecte
 return matchesSearch && matchesCategory;
 
 });
-renderPlants(filteredPlants);
 
+const sortedPlants = [...filteredPlants];
+
+if (selectedSort === "name-asc") {
+sortedPlants.sort((a, b) => a.name.localeCompare(b.name));
+}
+
+else if (selectedSort === "name-desc") {
+sortedPlants.sort((a, b) => b.name.localeCompare(a.name));
+}
+
+else if (selectedSort === "price-asc") {
+sortedPlants.sort((a, b) => a.price - b.price);
+}
+
+else if (selectedSort === "price-desc") {
+sortedPlants.sort((a, b) => b.price - a.price);
+}
+
+else if (selectedSort === "quantity-asc") {
+sortedPlants.sort((a, b) => a.quantity - b.quantity);
+}
+
+
+renderPlants(sortedPlants);
 }
 
 function renderPlants(plantList = plants) {
@@ -166,6 +191,13 @@ const searchInput = document.getElementById("plant-search");
 
 const categoryFilter = document.getElementById("category-filter");
 
+const sortSelect = document.getElementById("sort-plants");
+
+sortSelect.addEventListener("change", function() {
+
+applyFilters();
+});
+
 categoryFilter.addEventListener("change", function(){
 
 applyFilters();
@@ -229,4 +261,4 @@ renderPlants();
 plantdialog.close();
 plantform.reset();
 
-})
+})   
