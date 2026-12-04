@@ -107,3 +107,10 @@ article{
    flex: 1;
 }
 
+.stock-badge {
+    background-color: red;
+    color: white;
+    padding: 5px;
+    border-radius: 5px;
+    text-align: center;
+}

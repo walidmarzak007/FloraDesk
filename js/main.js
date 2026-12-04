@@ -51,6 +51,18 @@ const scientificName = document.createElement("p")
 
 const plantPrice = document.createElement("p");
 
+const stockBadge = document.createElement("p");
+
+stockBadge.className = "stock-badge";
+
+if (plant.quantity <= 5){
+
+stockBadge.textContent = "stock critique";
+
+plantCard.appendChild(stockBadge);
+
+}
+
 const image = document.createElement("img");
 
 image.src = plant.image;
