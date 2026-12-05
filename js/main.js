@@ -1,4 +1,5 @@
 import { loadPlants } from "./plants.js";
+import { getCoordinates, getWeather } from "./weather.js";
 
 let plants = [];
 
@@ -84,6 +85,16 @@ const plantsContainer = document.getElementById("plants-container");
 plantsContainer.innerHTML = "";
 
 updateDashboard();
+
+if (plantList.length === 0) {
+
+const message = document.createElement("p");
+
+message.textContent = "Aucune plante trouvée.";
+
+plantsContainer.appendChild(message);
+
+}
 
 plantList.forEach(plant => {
 
@@ -192,6 +203,88 @@ const searchInput = document.getElementById("plant-search");
 const categoryFilter = document.getElementById("category-filter");
 
 const sortSelect = document.getElementById("sort-plants");
+
+const cityInput = document.getElementById("city-input");
+
+const weatherButton = document.getElementById("search-weather");
+
+weatherButton.addEventListener("click", async function() {
+
+const city = cityInput.value.trim();
+
+const weatherResults = document.getElementById("weather-results");
+
+const weatherLoading = document.getElementById("weather-loading");
+
+const weatherError = document.getElementById("weather-error");
+
+if (!city) {
+
+weatherError.textContent = "Veuillez saisir une ville";
+
+weatherError.hidden = false;
+
+return;
+}
+
+weatherLoading.hidden = false;
+weatherError.hidden = true;
+weatherResults.innerHTML = "";
+
+try {
+
+const cityData = await getCoordinates(city);
+
+const weatherData = await getWeather(
+cityData.latitude,
+cityData.longitude
+);
+
+weatherLoading.hidden = true;
+
+const temperature = document.createElement("p");
+
+temperature.textContent = `Température à ${cityData.name} :
+${weatherData.current.temperature_2m} °C`;
+
+weatherResults.appendChild(temperature);
+
+const wind = document.createElement("p");
+
+wind.textContent = `Vitesse du vent : 
+${weatherData.current.wind_speed_10m} km/h`;
+
+weatherResults.appendChild(wind);
+
+const advice = document.createElement("p");
+
+const currentTemp = weatherData.current.temperature_2m;
+
+if (currentTemp >= 25) {
+advice.textContent = "Forte chaleur : arrosez les plantes et protégez-les du soleil.";
+}
+
+else if (weatherData.current.precipitation > 0) {
+advice.textContent = "Précipitations détectées : vérifiez l'humidité du sol avant d'arroser.";
+}
+
+else {
+advice.textContent = "Conditions modérées : surveillez régulièrement vos plantes.";
+}
+
+weatherResults.appendChild(advice);
+}
+
+catch (error) {
+
+weatherLoading.hidden = true;
+
+weatherError.textContent = error.message;
+
+weatherError.hidden = false;
+}
+
+});
 
 sortSelect.addEventListener("change", function() {
 
