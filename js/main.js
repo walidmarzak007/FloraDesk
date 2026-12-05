@@ -180,7 +180,7 @@ const confirmation = confirm("Voulez-vous vraiment supprimer cette plante ?");
 if (confirmation) {
 
 plants = plants.filter(item => item.id !== plant.id);
-console.log("Plants after deletion:", plants.length);
+
 renderPlants();
 }
 
@@ -251,6 +251,13 @@ wind.textContent = `Vitesse du vent :
 ${weatherData.current.wind_speed_10m} km/h`;
 
 weatherResults.appendChild(wind);
+
+const precipitation = document.createElement("p");
+
+precipitation.textContent = `Précipitations :
+${weatherData.current.precipitation} mm`;
+
+weatherResults.appendChild(precipitation);
 
 const advice = document.createElement("p");
 
