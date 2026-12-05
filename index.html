@@ -58,17 +58,17 @@
 
             <dialog id="add-plant-dialog">
 
-                <h2>Ajouter une nouvelle plante</h2>
+                <h2>Ajouter une nouvelle plante</h2><input id="scientific-name" type="text" name="scientificName" required>
 
                 <form id="add-plant-form">
 
                 <label for="plant-name">Nom de la plante</label>
 
-                <input id="plant-name" type="text" name="name" required>
+                <input id="plant-name" type="text" name="name" pattern="[A-Za-zÀ-ÿ ]+" title="Utilisez uniquement des lettres, espaces, apostrophes et tirets."required>
 
                 <label for="scientific-name">Nom scientifique</label>
 
-                <input id="scientific-name" type="text" name="scientificName" required>
+                <input id="scientific-name" type="text" name="scientificName" pattern="[A-Za-zÀ-ÿ .]+"title="Entrez un nom scientifique valide." required>
 
                 <label for="plant-category">Categorie</label>
 

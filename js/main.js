@@ -29,9 +29,6 @@ return total + (plant.quantity * plant.price);
 }, 0);
 
 document.getElementById("total-value").textContent = totalValue + " DH";
-
-console.log("Dashboard updated", plants.length);
-
 }
 
 function applyFilters() {
