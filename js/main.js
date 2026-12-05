@@ -221,7 +221,6 @@ const weatherError = document.getElementById("weather-error");
 if (!city) {
 
 weatherError.textContent = "Veuillez saisir une ville";
-
 weatherError.hidden = false;
 
 return;
