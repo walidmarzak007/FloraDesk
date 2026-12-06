@@ -4,13 +4,14 @@
     <meta charset="UTF-8">
     <link rel="stylesheet" href="css/style.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FloraDesk : application de gestion de pépinière et de suivi météorologique agricole.">
     <title>FloraDesk</title>
 </head>
 <body>
     <header>
         <h1>FloraDesk</h1>
         <p>Gestion de pépinière</p>
-        <nav>
+        <nav aria-label="Navigation principale">
             <a href="#dashboard">Tableau de bord</a>
             <a href="#weather">Météo</a>
             <a href="#inventory">Inventaire</a>
@@ -40,7 +41,7 @@
 
             <label for="city-input">Choisir une ville</label>
 
-            <input type="text" id="city-input" placeholder="Dakhla">
+            <input type="text" id="city-input" placeholder="Dakhla" required >
 
             <button id="search-weather" type="button" >Rechercher</button>
 
@@ -56,19 +57,19 @@
             <h2>Inventaire</h2>
             <button id="add-plant-btn" type="button" >Ajouter une plante</button>
 
-            <dialog id="add-plant-dialog">
+            <dialog id="add-plant-dialog" aria-labelledby="dialog-title">
 
-                <h2>Ajouter une nouvelle plante</h2><input id="scientific-name" type="text" name="scientificName" required>
+                <h2 id="dialog-title">Ajouter une nouvelle plante</h2>
 
                 <form id="add-plant-form">
 
                 <label for="plant-name">Nom de la plante</label>
 
-                <input id="plant-name" type="text" name="name" pattern="[A-Za-zÀ-ÿ ]+" title="Utilisez uniquement des lettres, espaces, apostrophes et tirets."required>
+                <input id="plant-name" type="text" name="name" pattern="[A-Za-zÀ-ÿ ]+" title="Utilisez uniquement des lettres et des espaces" required >
 
                 <label for="scientific-name">Nom scientifique</label>
 
-                <input id="scientific-name" type="text" name="scientificName" pattern="[A-Za-zÀ-ÿ .]+"title="Entrez un nom scientifique valide." required>
+                <input id="scientific-name" type="text" name="scientificName" pattern="[A-Za-zÀ-ÿ .]+" title="Entrez un nom scientifique valide" required >
 
                 <label for="plant-category">Categorie</label>
 
