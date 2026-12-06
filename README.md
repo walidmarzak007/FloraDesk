@@ -33,6 +33,7 @@ Le projet est développé avec HTML, CSS et JavaScript Vanilla, sans framework.
 - Récupération de la température et de la vitesse du vent.
 - Affichage de conseils simples pour l'entretien des plantes selon les conditions météorologiques.
 - Gestion des erreurs et affichage d'un message de chargement.
+- Affichage du niveau des précipitations en millimètres.
 
 ## Technologies utilisées
 
@@ -94,3 +95,5 @@ Les modifications de l'inventaire (ajout, modification et suppression) sont actu
 ## Auteur
 
 Projet pédagogique réalisé dans le cadre de la formation YouCode.
+
+**Dépôt GitHub :** https://github.com/walidmarzak007/FloraDesk
