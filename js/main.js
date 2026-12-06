@@ -6,11 +6,18 @@ let plants = [];
 let editingPlantId = null;
 
 async function init() {
+try{
+
 const data = await loadPlants();
 
 plants = data.plants;
 
 renderPlants();
+
+}catch(error){
+
+console.error(error);
+}
 }
 
 function updateDashboard() {
