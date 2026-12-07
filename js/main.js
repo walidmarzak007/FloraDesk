@@ -142,6 +142,12 @@ plantPrice.textContent = plant.price +" DH";
 
 plantCard.appendChild(plantPrice);
 
+const plantQuantity = document.createElement("p");
+
+plantQuantity.textContent = "Quantité en stock : " + plant.quantity;
+
+plantCard.appendChild(plantQuantity);
+
 const actions = document.createElement('div');
 plantCard.appendChild(actions);
 
