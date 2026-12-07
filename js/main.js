@@ -153,6 +153,9 @@ btnModifier.textContent = "modifier";
 
 btnModifier.addEventListener("click", function() {
 editingPlantId = plant.id;
+document.getElementById("dialog-title").textContent = "Modifier la plante";
+
+document.querySelector('#add-plant-form button[type="submit"]').textContent = "Enregistrer les modifications";
 
 document.getElementById("plant-name").value = plant.name;
 
@@ -315,6 +318,15 @@ const plantbtn = document.getElementById("add-plant-btn");
 const plantdialog = document.getElementById("add-plant-dialog");
 
 plantbtn.addEventListener("click", function(){
+
+editingPlantId = null;
+
+document.getElementById("add-plant-form").reset();
+
+document.getElementById("dialog-title").textContent = "Ajouter une nouvelle plante";
+
+document.querySelector('#add-plant-form button[type="submit"]').textContent = "Ajouter la plante";
+
 plantdialog.showModal()
 
 });
@@ -363,5 +375,4 @@ editingPlantId = null;
 renderPlants();
 plantdialog.close();
 plantform.reset();
-
-})   
+})
