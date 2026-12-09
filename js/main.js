@@ -144,6 +144,8 @@ plantCard.appendChild(plantPrice);
 
 const plantQuantity = document.createElement("p");
 
+plantQuantity.className = "plant-quantity";
+
 plantQuantity.textContent = "Quantité en stock : " + plant.quantity;
 
 plantCard.appendChild(plantQuantity);
@@ -255,6 +257,7 @@ cityData.longitude
 weatherLoading.hidden = true;
 
 const temperature = document.createElement("p");
+temperature.className = "weather-temperature";
 
 temperature.textContent = `Température à ${cityData.name} :
 ${weatherData.current.temperature_2m} °C`;
@@ -262,6 +265,7 @@ ${weatherData.current.temperature_2m} °C`;
 weatherResults.appendChild(temperature);
 
 const wind = document.createElement("p");
+wind.className = "weather-detail";
 
 wind.textContent = `Vitesse du vent : 
 ${weatherData.current.wind_speed_10m} km/h`;
@@ -269,6 +273,7 @@ ${weatherData.current.wind_speed_10m} km/h`;
 weatherResults.appendChild(wind);
 
 const precipitation = document.createElement("p");
+precipitation.className = "weather-detail";
 
 precipitation.textContent = `Précipitations :
 ${weatherData.current.precipitation} mm`;
@@ -276,6 +281,7 @@ ${weatherData.current.precipitation} mm`;
 weatherResults.appendChild(precipitation);
 
 const advice = document.createElement("p");
+advice.className = "weather-advice";
 
 const currentTemp = weatherData.current.temperature_2m;
 
@@ -382,3 +388,90 @@ renderPlants();
 plantdialog.close();
 plantform.reset();
 })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+function  countPLantsBycategory (plants, category){
+    plants.forEach(plant =>{
+if (plant.category === category) 
+
+    }}

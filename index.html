@@ -9,6 +9,7 @@
 </head>
 <body>
     <header>
+        <button></button>
         <h1>FloraDesk</h1>
         <p>Gestion de pépinière</p>
         <nav aria-label="Navigation principale">
@@ -37,13 +38,21 @@
         </section>
 
         <section id="weather">
-            <h2>Météo</h2>
+        <h2>Météo</h2>
+
+        <div class="weather-search">
+
+        <div class="weather-input-group">
 
             <label for="city-input">Choisir une ville</label>
 
             <input type="text" id="city-input" placeholder="Dakhla" required >
+            
+            </div>
 
-            <button id="search-weather" type="button" >Rechercher</button>
+        <button id="search-weather" type="button" >Rechercher</button>
+
+        </div>
 
             <div id="weather-results" aria-live="polite"></div>
 
@@ -54,8 +63,10 @@
 
         <section id="inventory">
 
-            <h2>Inventaire</h2>
-            <button id="add-plant-btn" type="button" >Ajouter une plante</button>
+              <div class="inventory-header">
+                <h2>Inventaire</h2>
+            <button id="add-plant-btn" type="button">Ajouter une plante</button>
+                </div>
 
             <dialog id="add-plant-dialog" aria-labelledby="dialog-title">
 
@@ -142,11 +153,13 @@
             </form>
 
             </dialog>
+
+            <div class="inventory-filters">
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
             <label for="plant-search">Rechercher une plante</label>
             <input type="text" id="plant-search" placeholder="Rechercher une plante">
-            <label for="category-filter">Filtrer par catégorie</label>
 
+            <label for="category-filter">Filtrer par catégorie</label>
             <select id="category-filter">
 
             <option value="all">Toutes les catégories</option>
@@ -169,6 +182,8 @@
             <option value="quantity-asc">Quantité : croissante</option>
 
             </select>
+
+            </div>
 
             <div id="plants-container"></div>
 
